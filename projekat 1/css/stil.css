@@ -1,0 +1,399 @@
+/* Osnovna podešavanja za cijelu stranicu */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  color: #1e2633;
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: #182a4a;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Centrirani okvir širine do 1100px */
+.okvir {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.glavni-dio {
+  min-height: 350px;
+  padding-top: 28px;
+  padding-bottom: 20px;
+}
+
+/* Dugmad */
+.dugme {
+  display: inline-block;
+  background-color: #182a4a;
+  color: #ffffff;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dugme:hover {
+  background-color: #26406e;
+}
+
+.dugme-narandzasto {
+  background-color: #e86a17;
+  color: #ffffff;
+}
+
+.dugme-narandzasto:hover {
+  background-color: #cf590c;
+}
+
+/* Gornja traka */
+.gornja-traka {
+  background-color: #0f1c33;
+  text-align: right;
+  font-size: 0.85rem;
+  padding: 6px 0;
+}
+
+.gornja-traka a {
+  color: #ffffff;
+  margin-left: 16px;
+  text-decoration: none;
+}
+
+.gornja-traka a:hover {
+  color: #e86a17;
+}
+
+/* Zaglavlje i navigacija */
+.zaglavlje {
+  background-color: #182a4a;
+  background-image: url("../images/header-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 3px solid #e86a17;
+}
+
+.zaglavlje-red {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* Logo bez bijele elipse i deformacije */
+.logo {
+  display: block;
+  height: 54px;
+  width: auto;
+  border-radius: 6px;
+}
+
+.meni {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meni a,
+.meni-dugme {
+  color: #ffffff;
+  background-color: rgba(15, 28, 51, 0.78);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.meni a:hover,
+.meni-dugme:hover {
+  border-color: #ffffff;
+}
+
+.meni a.aktivan,
+.meni-dugme.aktivan {
+  border-color: #e86a17;
+  background-color: rgba(232, 106, 23, 0.25);
+}
+
+/* Padajući meni Student Fun Zone */
+.padajuci-meni {
+  position: relative;
+}
+
+.padajuca-lista {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  min-width: 200px;
+  background-color: #ffffff;
+  border: 1px solid #d5dde9;
+  border-top: 3px solid #e86a17;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.padajuca-lista.otvoreno {
+  display: block;
+}
+
+.padajuca-lista a {
+  display: block;
+  background-color: #ffffff;
+  color: #182a4a;
+  border: none;
+  border-radius: 0;
+  padding: 9px 14px;
+  font-size: 0.95rem;
+}
+
+.padajuca-lista a:hover {
+  background-color: #f3f6fb;
+  color: #e86a17;
+}
+
+/* Početna stranica */
+.hero-sekcija {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.hero-slika {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.korisni-linkovi {
+  background-color: #182a4a;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border-top: 4px solid #e86a17;
+}
+
+.korisni-linkovi h3,
+.korisni-linkovi a {
+  color: #ffffff;
+}
+
+.naslov-sekcije {
+  margin-top: 34px;
+  border-left: 4px solid #e86a17;
+  padding-left: 10px;
+}
+
+.mreza-novosti {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.kartica-novosti {
+  border: 1px solid #d5dde9;
+  border-radius: 8px;
+  padding: 14px;
+  background-color: #ffffff;
+}
+
+.kartica-novosti img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.kartica-novosti h3 {
+  font-size: 1rem;
+  margin: 8px 0 4px;
+}
+
+.kartica-novosti p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #4b5565;
+}
+
+.kartica-novosti small {
+  color: #e86a17;
+  font-weight: 700;
+}
+
+/* CTA, partneri i dno stranice */
+.cta-blok {
+  background-color: #182a4a;
+  color: #ffffff;
+  text-align: center;
+  padding: 38px 20px;
+  margin-top: 38px;
+  border-top: 4px solid #e86a17;
+}
+
+.cta-blok h2 {
+  color: #ffffff;
+}
+
+.sekcija-partneri {
+  padding-top: 30px;
+}
+
+.partneri-red {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.partneri-red img {
+  width: 105px;
+  height: 68px;
+  object-fit: contain;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.dno-stranice {
+  background-color: #0f1c33;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 38px;
+}
+
+.dno-stranice p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+/* Nastava */
+.lista-dokumenata li {
+  padding: 6px 0;
+}
+
+.kalendar-okvir {
+  max-width: 420px;
+  border: 1px solid #d5dde9;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.kalendar-vrh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kalendar-mreza {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.kalendar-mreza span {
+  padding: 6px 0;
+  border-radius: 4px;
+}
+
+.legenda span {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 6px 6px 0 0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Kontakt */
+.dvije-kolone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.osoba-kartica {
+  background-color: #f3f6fb;
+  border-left: 4px solid #e86a17;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.osoba-kartica p {
+  margin: 2px 0;
+}
+
+.forma input,
+.forma textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.greska {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.uspjeh {
+  color: #1b5e20;
+  font-weight: 700;
+}
+
+.mapa {
+  width: 100%;
+  height: 300px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* Okvir za Fun Zone stranice */
+.fun-kutija {
+  background-color: #f3f6fb;
+  border: 1px solid #d5dde9;
+  border-left: 4px solid #e86a17;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Prilagodba za manje ekrane (mobitel) */
+@media (max-width: 700px) {
+  .hero-sekcija,
+  .dvije-kolone,
+  .mreza-novosti {
+    grid-template-columns: 1fr;
+  }
+}

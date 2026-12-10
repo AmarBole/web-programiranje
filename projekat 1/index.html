@@ -1,10 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPI Akademija</title>
+  <!-- Učitavamo Raleway font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" />
+  <!-- Naš glavni CSS fajl -->
+  <link rel="stylesheet" href="css/stil.css" />
 </head>
 <body>
 
+  <!-- 1. Gornja traka -->
+  <div class="gornja-traka">
+    <div class="okvir">
+      <a href="http://ipi-nastava.ba/moodle/login/index.php" target="_blank">Moodle</a>
+      <a href="https://www.facebook.com/ipiakademija/" target="_blank">Facebook</a>
+      <a href="https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" target="_blank">YouTube</a>
+      <a href="https://www.instagram.com/ipi_akademija/" target="_blank">Instagram</a>
+    </div>
+  </div>
+
+  <!-- 2. Zaglavlje sa logom i navigacijom -->
+  <header class="zaglavlje">
+    <div class="okvir zaglavlje-red">
+      <a href="#pocetna" onclick="prikaziStranicu('pocetna'); return false;">
+        <img src="images/logo.png" alt="IPI Akademija" class="logo" />
+      </a>
+
+      <nav class="meni">
+        <a href="#pocetna" id="link-pocetna" class="aktivan" onclick="prikaziStranicu('pocetna'); return false;">Početna</a>
+        <a href="#nastava" id="link-nastava" onclick="prikaziStranicu('nastava'); return false;">Nastava</a>
+        <a href="#kontakt" id="link-kontakt" onclick="prikaziStranicu('kontakt'); return false;">Kontakt</a>
+
+        <!-- Padajući meni Student Fun Zone -->
+        <div class="padajuci-meni">
+          <button type="button" id="funZoneDugme" class="meni-dugme" onclick="otvoriZatvoriMeni()">
+            Student Fun Zone ▾
+          </button>
+          <div id="funZoneLista" class="padajuca-lista">
+            <a href="#bingo" onclick="prikaziStranicu('bingo'); return false;">Bingo</a>
+            <a href="#kviz" onclick="prikaziStranicu('kviz'); return false;">Kviz</a>
+            <a href="#whiteboard" onclick="prikaziStranicu('whiteboard'); return false;">Whiteboard</a>
+            <a href="#visual-board" onclick="prikaziStranicu('visual-board'); return false;">Visual Board</a>
+            <a href="#kanban" onclick="prikaziStranicu('kanban'); return false;">Kanban</a>
+            <a href="#akvarijum" onclick="prikaziStranicu('akvarijum'); return false;">Akvarijum</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. Ovdje JavaScript ubacuje sadržaj odabrane stranice -->
+  <main id="sadrzaj" class="okvir glavni-dio"></main>
+
+  <!-- 4. Poziv na akciju (CTA) -->
+  <section class="cta-blok">
+    <div class="okvir">
+      <h2>Odluči se za kvalitet – biraj studij po mjeri poslodavca!</h2>
+      <p>
+        Trogodišnji studij (180 ECTS): Informacione tehnologije, Tržišne komunikacije,
+        Savremeno poslovanje i informatički menadžment. Četverogodišnji studij (240 ECTS):
+        Informatika i računarstvo.
+      </p>
+      <a href="#kontakt" class="dugme dugme-narandzasto" onclick="prikaziStranicu('kontakt'); return false;">Kontakt</a>
+    </div>
+  </section>
+
+  <!-- 5. Partneri -->
+  <section class="okvir sekcija-partneri">
+    <h2>Saradnja</h2>
+    <div class="partneri-red">
+      <img src="images/partner-1.jpg" alt="Partner 1" />
+      <img src="images/partner-2.jpg" alt="Partner 2" />
+      <img src="images/partner-3.jpg" alt="Partner 3" />
+      <img src="images/partner-4.jpg" alt="Partner 4" />
+      <img src="images/partner-5.jpg" alt="Partner 5" />
+      <img src="images/partner-6.jpg" alt="Partner 6" />
+      <img src="images/partner-7.jpg" alt="Partner 7" />
+    </div>
+  </section>
+
+  <!-- 6. Dno stranice (Footer) -->
+  <footer class="dno-stranice">
+    <p>Kulina bana br. 2 (Skver), 75000 Tuzla</p>
+    <p>+387 35 258 454 · info@ipi-akademija.ba</p>
+    <p>© 2026 ipi-akademija.ba</p>
+  </footer>
+
+  <!-- Naš glavni JS fajl -->
+  <script src="js/glavna.js"></script>
 </body>
 </html>
