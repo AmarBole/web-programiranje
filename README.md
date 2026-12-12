@@ -6,3 +6,4 @@
 3. Dodan js/glavna.js za osnovne stranice i meni
 4. Dodan Whiteboard (crtanje, boje, debljina, gumica, brisanje i PNG)
 5. Dodan Visual Board i ispravljena putanja hero slike
+6. Dodan Kanban sa kolonama i premještanjem zadataka
