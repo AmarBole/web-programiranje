@@ -1,1 +1,5 @@
 # web-programiranje
+
+
+1. Dodano je indeks.html i readme.md
+2. Postavljen je osnovni okvir portala (index.html i css/stil.css) u čistom HTML/CSS/JS bez frameworka, sa tamnoplavom i narandžastom paletom i Student Fun Zone menijem.
