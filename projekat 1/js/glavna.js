@@ -126,6 +126,7 @@ function prikaziStranicu(stranica) {
   } else {
     glavniDio.innerHTML = napraviPocetnaHtml();
   }
+
 }
 
 
