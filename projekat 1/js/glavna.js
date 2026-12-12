@@ -118,16 +118,16 @@ function prikaziStranicu(stranica) {
   } else if (stranica === "kanban") {
     glavniDio.innerHTML = napraviKanbanHtml();
     pokreniKanban();
-  } else if (
-    stranica === "bingo" ||
-    stranica === "kviz" ||
-    stranica === "akvarijum"
-  ) {
+  } else if (stranica === "akvarijum") {
+    glavniDio.innerHTML = napraviAkvarijumHtml();
+    pokreniAkvarijum();
+  } else if (stranica === "bingo" || stranica === "kviz") {
     glavniDio.innerHTML = napraviFunZoneHtml(stranica);
   } else {
     glavniDio.innerHTML = napraviPocetnaHtml();
   }
 }
+
 
 function napraviPocetnaHtml() {
   var html = "";
