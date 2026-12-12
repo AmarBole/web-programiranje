@@ -109,10 +109,12 @@ function prikaziStranicu(stranica) {
     nacrtajKalendar();
   } else if (stranica === "kontakt") {
     glavniDio.innerHTML = napraviKontaktHtml();
+  } else if (stranica === "whiteboard") {
+    glavniDio.innerHTML = napraviWhiteboardHtml();
+    pokreniWhiteboard();
   } else if (
     stranica === "bingo" ||
     stranica === "kviz" ||
-    stranica === "whiteboard" ||
     stranica === "visual-board" ||
     stranica === "kanban" ||
     stranica === "akvarijum"
