@@ -15,7 +15,8 @@ function napraviKanbanHtml() {
       '<button type="button" class="dugme" onclick="dodajKbKarticu()">Dodaj zadatak</button>' +
       '<button type="button" class="dugme dugme-narandzasto" onclick="ocistiKanban()">Obriši sve</button>' +
     "</div>" +
-    '<div id="kbPloca" style="display:grid; grid-template-columns:repeat(3, minmax(220px, 1fr)); gap:16px; align-items:start;"></div>'
+    '<div id="kbPloca" style="display:grid; grid-template-columns:repeat(3, minmax(220px, 1fr)); gap:16px; align-items:start;"></div>' +
+    napraviDugmadDijeljenjaHtml("kbPloca", "kanban", "Kanban", "Zadaci sa Kanban ploče.")
   );
 }
 

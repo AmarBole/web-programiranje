@@ -79,12 +79,13 @@ function napraviAkvarijumHtml() {
       '<button type="button" class="dugme" onclick="sacuvajAkvarijum()">Sačuvaj</button>' +
       '<button type="button" class="dugme" onclick="ucitajAkvarijum(true)">Učitaj</button>' +
       '<button type="button" class="dugme" onclick="snimiAkvarijumPng()">Snimi kao PNG</button>' +
-      '<button type="button" class="dugme dugme-narandzasto" onclick="snimiAkvarijumPdf()">Snimi kao PDF</button>' +
     "</div>" +
 
     '<div style="border:2px solid #182a4a; border-radius:8px; overflow:hidden; background:#0b2545;">' +
       '<canvas id="akvPlatno" width="960" height="450" style="display:block; width:100%; height:auto; cursor:grab;"></canvas>' +
     "</div>" +
+
+    napraviDugmadDijeljenjaHtml("akvPlatno", "akvarijum", "Akvarijum", "Stanje akvarijuma i riba po zonama.") +
 
     '<div id="akvStatus" style="margin-top:8px; font-weight:600; color:#182a4a; min-height:22px;"></div>' +
 
@@ -369,14 +370,12 @@ function akvKorakAnimacije() {
   var ctx = platno.getContext("2d");
   ctx.clearRect(0, 0, platno.width, platno.height);
 
-  // Voda i pijesak
   ctx.fillStyle = akvNocniRezim ? "#07192f" : akvBojaVode;
   ctx.fillRect(0, 0, platno.width, platno.height);
 
   ctx.fillStyle = akvNocniRezim ? "#7c6a46" : "#e6cfa3";
   ctx.fillRect(0, platno.height - 50, platno.width, 50);
 
-  // Diskretne linije zona staništa
   ctx.save();
   ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
   ctx.setLineDash([6, 6]);
@@ -388,14 +387,12 @@ function akvKorakAnimacije() {
   ctx.stroke();
   ctx.restore();
 
-  // Dekoracije
   for (var d = 0; d < akvDekoracije.length; d++) {
     var dek = akvDekoracije[d];
     var oznacenDek = akvOdabraniTip === "dekor" && akvOdabraniId === dek.id;
     nacrtajDekoraciju(ctx, dek, oznacenDek);
   }
 
-  // Hrana i jedenje
   var novaHrana = [];
   for (var h = 0; h < akvHrana.length; h++) {
     var zrno = akvHrana[h];
@@ -422,7 +419,6 @@ function akvKorakAnimacije() {
   }
   akvHrana = novaHrana;
 
-  // Mjehurići
   var noviMjehurici = [];
   for (var m = 0; m < akvMjehurici.length; m++) {
     var mj = akvMjehurici[m];
@@ -442,7 +438,6 @@ function akvKorakAnimacije() {
     dodajMjehurice();
   }
 
-  // Plivanje i crtanje riba
   for (var i = 0; i < akvRibe.length; i++) {
     var r = akvRibe[i];
     if (akvVuceniObjekt !== r) {
@@ -455,7 +450,6 @@ function akvKorakAnimacije() {
         r.smjer = 1;
       }
 
-      // Ako ima hrane u blizini, riba blago prilagodi Y unutar svoje zone
       if (akvHrana.length > 0) {
         var cilj = akvHrana[0];
         var granice = graniceZoneY(r.zona);
@@ -631,92 +625,6 @@ function snimiAkvarijumPng() {
   link.href = platno.toDataURL("image/png");
   link.click();
   postaviStatus("Snimljen PNG fajl akvarijum.png.");
-}
-
-function snimiAkvarijumPdf() {
-  var platno = document.getElementById("akvPlatno");
-  if (!platno) return;
-
-  var jpegUrl = platno.toDataURL("image/jpeg", 0.92);
-  var baza64 = jpegUrl.split(",")[1];
-  var binarni = atob(baza64);
-  var jpgBajti = new Uint8Array(binarni.length);
-  for (var i = 0; i < binarni.length; i++) {
-    jpgBajti[i] = binarni.charCodeAt(i);
-  }
-
-  var pdfBlob = napraviPdfSaJpegSlikom(jpgBajti, platno.width, platno.height);
-  var url = URL.createObjectURL(pdfBlob);
-  var link = document.createElement("a");
-  link.href = url;
-  link.download = "akvarijum.pdf";
-  link.click();
-  setTimeout(function () {
-    URL.revokeObjectURL(url);
-  }, 1000);
-  postaviStatus("Snimljen PDF fajl akvarijum.pdf.");
-}
-
-function napraviPdfSaJpegSlikom(jpgBajti, sirina, visina) {
-  var wPt = 520;
-  var hPt = Math.round((visina / sirina) * wPt);
-  var xPt = 46;
-  var yPt = 480;
-
-  var zaglavlje = "%PDF-1.4\n";
-  var obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-  var obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-  var obj3 =
-    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] " +
-    "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-
-  var imHeader =
-    "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + sirina +
-    " /Height " + visina + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
-    "/Filter /DCTDecode /Length " + jpgBajti.length + " >>\nstream\n";
-  var imFooter = "\nendstream\nendobj\n";
-
-  var sadrzajStranice = "q " + wPt + " 0 0 " + hPt + " " + xPt + " " + yPt + " cm /Im1 Do Q\n";
-  var obj5 =
-    "5 0 obj\n<< /Length " + sadrzajStranice.length + " >>\nstream\n" +
-    sadrzajStranice + "endstream\nendobj\n";
-
-  var enc = new TextEncoder();
-  var dijelovi = [];
-  var pomaci = [0];
-  var poz = 0;
-
-  function dodajTekst(str) {
-    var b = enc.encode(str);
-    dijelovi.push(b);
-    poz += b.length;
-  }
-
-  dodajTekst(zaglavlje);
-  pomaci.push(poz);
-  dodajTekst(obj1);
-  pomaci.push(poz);
-  dodajTekst(obj2);
-  pomaci.push(poz);
-  dodajTekst(obj3);
-  pomaci.push(poz);
-  dodajTekst(imHeader);
-  dijelovi.push(jpgBajti);
-  poz += jpgBajti.length;
-  dodajTekst(imFooter);
-  pomaci.push(poz);
-  dodajTekst(obj5);
-
-  var xrefPoz = poz;
-  var xref = "xref\n0 6\n0000000000 65535 f \n";
-  for (var o = 1; o <= 5; o++) {
-    xref += String(pomaci[o]).padStart(10, "0") + " 00000 n \n";
-  }
-  var trailer =
-    "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPoz + "\n%%EOF";
-
-  dodajTekst(xref + trailer);
-  return new Blob(dijelovi, { type: "application/pdf" });
 }
 
 function postaviStatus(tekst) {

@@ -38,7 +38,8 @@ function napraviVisualBoardHtml() {
       '<button type="button" class="dugme" onclick="dodajVbKarticu()">Dodaj karticu</button>' +
       '<button type="button" class="dugme dugme-narandzasto" onclick="ocistiVisualBoard()">Obriši sve</button>' +
     "</div>" +
-    '<div id="vbPloca" style="position:relative; width:100%; height:480px; background:#f8fafc; border:2px dashed #182a4a; border-radius:8px; overflow:hidden;"></div>'
+    '<div id="vbPloca" style="position:relative; width:100%; height:480px; background:#f8fafc; border:2px dashed #182a4a; border-radius:8px; overflow:hidden;"></div>' +
+    napraviDugmadDijeljenjaHtml("vbPloca", "visual-board", "Visual Board", "Kartice sa Visual Board ploče.")
   );
 }
 
