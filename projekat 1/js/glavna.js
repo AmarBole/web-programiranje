@@ -115,10 +115,12 @@ function prikaziStranicu(stranica) {
   } else if (stranica === "visual-board") {
     glavniDio.innerHTML = napraviVisualBoardHtml();
     pokreniVisualBoard();
+  } else if (stranica === "kanban") {
+    glavniDio.innerHTML = napraviKanbanHtml();
+    pokreniKanban();
   } else if (
     stranica === "bingo" ||
     stranica === "kviz" ||
-    stranica === "kanban" ||
     stranica === "akvarijum"
   ) {
     glavniDio.innerHTML = napraviFunZoneHtml(stranica);
