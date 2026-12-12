@@ -112,10 +112,12 @@ function prikaziStranicu(stranica) {
   } else if (stranica === "whiteboard") {
     glavniDio.innerHTML = napraviWhiteboardHtml();
     pokreniWhiteboard();
+  } else if (stranica === "visual-board") {
+    glavniDio.innerHTML = napraviVisualBoardHtml();
+    pokreniVisualBoard();
   } else if (
     stranica === "bingo" ||
     stranica === "kviz" ||
-    stranica === "visual-board" ||
     stranica === "kanban" ||
     stranica === "akvarijum"
   ) {
@@ -129,7 +131,7 @@ function napraviPocetnaHtml() {
   var html = "";
 
   html += '<div class="hero-sekcija">';
-  html += '<img src="images/hero.jpg" alt="Studenti IPI Akademije" class="hero-slika" />';
+  html += '<img src="images/hero.png" alt="Studenti IPI Akademije" class="hero-slika" />';
   html += '<div class="korisni-linkovi">';
   html += "<h3>Korisni linkovi</h3>";
   for (var i = 0; i < korisniLinkovi.length; i++) {
