@@ -9,3 +9,4 @@
 6. Dodan Kanban sa kolonama i premještanjem zadataka
 7. Dodan Akvarijum sa svim potrebnim elementima i bonusima
 8. Izvoz u PDF i dijeljenje putem e-maila
+9. Kreiran kviz sa 5 pitanja i mogucnost cuvanja u pdf formatu i slanje putem maila
