@@ -7,3 +7,5 @@
 4. Dodan Whiteboard (crtanje, boje, debljina, gumica, brisanje i PNG)
 5. Dodan Visual Board i ispravljena putanja hero slike
 6. Dodan Kanban sa kolonama i premještanjem zadataka
+7. Dodan Akvarijum sa svim potrebnim elementima i bonusima
+8. Izvoz u PDF i dijeljenje putem e-maila
