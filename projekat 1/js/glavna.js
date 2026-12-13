@@ -109,6 +109,12 @@ function prikaziStranicu(stranica) {
     nacrtajKalendar();
   } else if (stranica === "kontakt") {
     glavniDio.innerHTML = napraviKontaktHtml();
+  } else if (stranica === "bingo") {
+    glavniDio.innerHTML = napraviBingoHtml();
+    pokreniBingo();
+  } else if (stranica === "kviz") {
+    glavniDio.innerHTML = napraviKvizHtml();
+    pokreniKviz();
   } else if (stranica === "whiteboard") {
     glavniDio.innerHTML = napraviWhiteboardHtml();
     pokreniWhiteboard();
@@ -121,14 +127,10 @@ function prikaziStranicu(stranica) {
   } else if (stranica === "akvarijum") {
     glavniDio.innerHTML = napraviAkvarijumHtml();
     pokreniAkvarijum();
-  } else if (stranica === "bingo" || stranica === "kviz") {
-    glavniDio.innerHTML = napraviFunZoneHtml(stranica);
   } else {
     glavniDio.innerHTML = napraviPocetnaHtml();
   }
-
 }
-
 
 function napraviPocetnaHtml() {
   var html = "";
@@ -286,15 +288,6 @@ function posaljiKontaktFormu(e) {
 
   document.getElementById("kontaktFormaMjesto").innerHTML =
     '<p class="uspjeh">Hvala na poruci! Javit ćemo vam se uskoro.</p>';
-}
-
-function napraviFunZoneHtml(naziv) {
-  return (
-    '<div class="fun-kutija">' +
-      "<h1>Student Fun Zone — " + naziv + "</h1>" +
-      "<p>Ova stranica je povezana u meniju. Kada dođe red na ovaj modul, ovdje ćemo dodati kompletnu funkcionalnost.</p>" +
-    "</div>"
-  );
 }
 
 prikaziStranicu("pocetna");
