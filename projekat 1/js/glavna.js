@@ -286,8 +286,12 @@ function posaljiKontaktFormu(e) {
     return;
   }
 
+  var naslov = encodeURIComponent("Upit sa IPI Akademija portala od: " + email);
+  var tijelo = encodeURIComponent("Pošiljalac: " + email + "\n\nPoruka:\n" + poruka);
+  window.location.href = "mailto:bosnjakamar2@gmail.com?subject=" + naslov + "&body=" + tijelo;
+
   document.getElementById("kontaktFormaMjesto").innerHTML =
-    '<p class="uspjeh">Hvala na poruci! Javit ćemo vam se uskoro.</p>';
+    '<p class="uspjeh">Hvala na poruci! Vaš e-mail klijent je otvoren za slanje na bosnjakamar2@gmail.com.</p>';
 }
 
 prikaziStranicu("pocetna");
