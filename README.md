@@ -25,7 +25,7 @@ projekat-1/
 ├── images/                # Logo, hero fotografija, slike novosti i partnera
 └── README.md              # Dokumentacija projekta
 
-2. Setup i pokretanje
+## 2. Setup i pokretanje
 Projekat ne zahtijeva instalaciju dodatnih paketa niti poseban build alat.
 
 Klonirajte repozitorij na lokalni računar:
@@ -36,7 +36,7 @@ cd <NAZIV_FOLDERA_PROJEKTA>
 
 Otvorite fajl index.html direktno u web pregledniku (Chrome, Edge, Firefox) ili ga pokrenite putem lokalnog servera.
 
-3. Opis funkcija
+## 3. Opis funkcija
    
 Glavni portal IPI Akademije
 Početna (#pocetna): Hero sekcija, brzi korisni linkovi ka relevantnim visokoškolskim institucijama i pregled aktuelnih novosti.
@@ -81,7 +81,7 @@ Svaki od 6 modula posjeduje standardizovana dugmad Snimi kao PDF i Pošalji mail
 
 Klik na Pošalji mailom otvara prozor sa poljem za unos e-mail adrese, dugmadima Pošalji (koje generiše mailto:) i Poništi, te opcijom kopiranja teksta u clipboard.
 
-4. Način korištenja
+## 4. Način korištenja
 Na vrhu stranice koristite glavnu navigaciju (Početna, Nastava, Kontakt) za pregled informacija o Akademiji.
 
 Kliknite na padajući meni Student Fun Zone ▾ i odaberite željeni modul (Bingo, Kviz, Whiteboard, Visual Board, Kanban ili Akvarijum).
@@ -90,7 +90,7 @@ Unutar svakog modula promjene se automatski čuvaju u lokalnoj memoriji pregledn
 
 Za preuzimanje prikaza u PDF obliku kliknite Snimi kao PDF, a za slanje e-mailom kliknite Pošalji mailom, unesite e-mail adresu i potvrdite klikom na Pošalji.
 
-5. Izvori resursa
+## 5. Izvori resursa
 Fontovi: Google Fonts — Raleway (https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap).
 
 Grafika u Akvarijumu i modulima: Vlastiti inline SVG elementi, CSS oblici i standardni Unicode emoji simboli za prikaz riba, vodenih biljaka i dekoracija (bez vanjskih zaštićenih ilustracija).
